@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Francisco Javier Navarro de Mingo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #0f2b46;
+  --primary-mid: #163d5e;
+  --primary-light: #1e5580;
+  --accent: #c9963b;
+  --accent-soft: #f5e6c8;
+  --accent-glow: #e8b44d;
+  --text: #1e293b;
+  --text-mid: #475569;
+  --text-light: #64748b;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 9.5pt;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(155deg, var(--primary) 0%, var(--primary-mid) 40%, var(--primary-light) 100%);
+  color: var(--white);
+  padding: 40px 44px 34px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -40px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,150,59,0.12) 0%, transparent 70%);
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent));
+}
+
+.header-content { position: relative; z-index: 1; }
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: 30pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.nickname {
+  font-size: 8.5pt;
+  color: var(--accent-glow);
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-top: 7px;
+}
+
+.headline {
+  font-size: 10.5pt;
+  color: rgba(255,255,255,0.8);
+  margin-top: 10px;
+  font-weight: 300;
+  letter-spacing: 0.4px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 28px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  font-size: 8pt;
+  color: rgba(255,255,255,0.72);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-item a {
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-item a:hover { color: var(--accent-glow); }
+
+.contact-icon {
+  width: 14px;
+  height: 14px;
+  fill: var(--accent-glow);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* ── BODY LAYOUT ── */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 235px;
+  min-height: calc(297mm - 145px);
+}
+
+.col-main { padding: 28px 28px 28px 44px; }
+
+.col-side {
+  padding: 28px 28px 28px 22px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-left: 1px solid var(--border);
+}
+
+/* ── SECTIONS ── */
+.section { margin-bottom: 20px; }
+
+.section-title {
+  font-size: 7pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--primary);
+  margin-bottom: 14px;
+  padding-bottom: 7px;
+  border-bottom: 2.5px solid var(--accent);
+  display: inline-block;
+}
+
+/* ── PROFILE ── */
+.about {
+  font-size: 8.5pt;
+  color: var(--text-mid);
+  line-height: 1.75;
+  text-align: justify;
+}
+
+.about strong { color: var(--primary); font-weight: 700; }
+
+/* ── COMPANY BLOCK ── */
+.company-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.company-jd {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+  color: var(--white);
+}
+
+.company-db {
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  color: var(--white);
+}
+
+.company-name {
+  font-weight: 800;
+  font-size: 9pt;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.company-tenure {
+  font-size: 7.5pt;
+  opacity: 0.7;
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ── JOB TIMELINE ── */
+.timeline { position: relative; }
+
+.job {
+  margin-bottom: 14px;
+  padding-left: 18px;
+  border-left: 2px solid var(--border);
+  position: relative;
+}
+
+.job:last-child { margin-bottom: 8px; }
+
+.job::before {
+  content: '';
+  position: absolute;
+  left: -5.5px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid var(--white);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.job-current::before {
+  background: var(--accent-glow);
+  box-shadow: 0 0 0 1.5px var(--accent-glow), 0 0 8px rgba(201,150,59,0.4);
+}
+
+.job-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.job-entity {
+  font-size: 8pt;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.job-meta {
+  font-size: 7pt;
+  color: var(--text-light);
+  margin: 2px 0 6px;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
+
+.job-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.job-list li {
+  font-size: 8pt;
+  color: var(--text-mid);
+  margin-bottom: 3px;
+  line-height: 1.55;
+  position: relative;
+  padding-left: 12px;
+}
+
+.job-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+/* ── SIDEBAR ELEMENTS ── */
+.edu-card {
+  padding: 10px 12px;
+  background: var(--white);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  margin-bottom: 10px;
+}
+
+.edu-degree {
+  font-weight: 700;
+  font-size: 8.5pt;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.edu-school {
+  font-size: 7.5pt;
+  color: var(--text-mid);
+  margin-top: 2px;
+}
+
+.edu-period {
+  font-size: 6.5pt;
+  color: var(--text-light);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.cert-card {
+  padding: 8px 12px;
+  background: var(--white);
+  border-radius: 8px;
+  border-left: 3px solid var(--primary-mid);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  margin-bottom: 8px;
+}
+
+.cert-name {
+  font-weight: 700;
+  font-size: 7.5pt;
+  color: var(--primary);
+}
+
+.cert-issuer {
+  font-size: 7pt;
+  color: var(--text-light);
+}
+
+.cert-date {
+  font-size: 6.5pt;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ── SKILLS ── */
+.skill-group { margin-bottom: 11px; }
+
+.skill-label {
+  font-size: 6.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--primary-mid);
+  margin-bottom: 5px;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.tag {
+  font-size: 6.5pt;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.tag-gold { background: linear-gradient(135deg, #fef9ef, var(--accent-soft)); color: #7a5c1f; }
+.tag-blue { background: linear-gradient(135deg, #eef4ff, #dbe9fc); color: #1a3a5f; }
+.tag-teal { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #065f46; }
+.tag-purple { background: linear-gradient(135deg, #f3f0ff, #e0dbff); color: #4338ca; }
+
+/* ── LANGUAGES ── */
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.lang-name {
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.lang-level {
+  font-size: 6.5pt;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.lang-bar {
+  width: 80px;
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lang-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+/* ── QUOTE ── */
+.quote-box {
+  background: linear-gradient(135deg, #fffbf0, #fef3dc);
+  border-left: 3px solid var(--accent);
+  padding: 14px 16px;
+  border-radius: 0 10px 10px 0;
+  margin-top: 6px;
+}
+
+.quote-text {
+  font-size: 7.5pt;
+  color: var(--text-mid);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.quote-author {
+  margin-top: 8px;
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.quote-role {
+  font-size: 6.5pt;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  padding: 10px 44px;
+  font-size: 6.5pt;
+  color: #cbd5e1;
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.5px;
+}
+
+@media print {
+  body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { margin: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <div class="name">Francisco Javier<br>Navarro de Mingo</div>
+      <div class="nickname">Kiko Navarro</div>
+      <div class="headline">Team Lead Spain &mdash; Credit &amp; Collections | John Deere Bank SA</div>
+      <div class="contact-row">
+        <span class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Madrid, Spain
+        </span>
+        <span class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <a href="https://www.linkedin.com/in/franciscojaviernavarrodemingo">linkedin.com/in/franciscojaviernavarrodemingo</a>
+        </span>
+        <span class="contact-item">
+          <svg class="contact-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:kiko.nm@gmail.com">kiko.nm@gmail.com</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-grid">
+    <div class="col-main">
+
+      <!-- PROFILE -->
+      <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <p class="about">Accomplished professional with over <strong>15 years at John Deere</strong>, leading teams and managing operations across finance, credit, sales, and digital transformation. Proven track record in directing multidisciplinary teams, credit decision-making, portfolio management, and developing commercial networks in national markets.</p>
+        <p class="about" style="margin-top:6px;">Bachelor&rsquo;s Degree in Economics from <strong>Universidad Carlos III de Madrid</strong>, complemented by a Master&rsquo;s in Digital Marketing &amp; Communication and additional training in Full Stack Web Development, Python, and Rust. A hybrid profile that bridges strong financial and analytical foundations with a technology-driven mindset and a passion for innovation.</p>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">Professional Experience</div>
+
+        <div class="company-bar company-jd">
+          <span class="company-name">John Deere</span>
+          <span class="company-tenure">15+ years</span>
+        </div>
+
+        <div class="timeline">
+          <div class="job job-current">
+            <div class="job-title">Team Lead Spain &mdash; Credit &amp; Collections</div>
+            <div class="job-entity">John Deere Bank SA</div>
+            <div class="job-meta">Jan. 2025 &ndash; Present &middot; Madrid, Spain (Hybrid)</div>
+            <ul class="job-list">
+              <li>Lead, coach, and develop a team of Credit Analysts and Collections Specialists for the Spanish market.</li>
+              <li>Ensure timely, accurate, and well-documented credit decisions for retail finance applications.</li>
+              <li>Drive collections strategy focused on reducing delinquency and maintaining strong portfolio quality.</li>
+              <li>Design and optimize internal processes to maximize regulatory compliance and operational efficiency.</li>
+              <li>Champion digital transformation and automation of credit and collections operations.</li>
+              <li>Oversee KYC and AML/CTF processes in compliance with internal policies and regulatory requirements.</li>
+              <li>Build strategic relationships with customers and dealerships to strengthen credit quality.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-title">Territory Business Manager</div>
+            <div class="job-entity">John Deere Ib&eacute;rica SA</div>
+            <div class="job-meta">Jan. 2022 &ndash; Mar. 2025 &middot; 3 years 3 months &middot; Madrid</div>
+            <ul class="job-list">
+              <li>Business Manager for Northwest Spain, owning the full dealership-brand relationship.</li>
+              <li>Led transformation projects: CRM implementation, Power BI deployment, and digital strategy.</li>
+              <li>Designed and executed strategic plans to drive sales growth, profitability, and customer satisfaction.</li>
+              <li>Assessed and developed dealership capabilities in training and capacity planning.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-title">Territory Manager</div>
+            <div class="job-entity">John Deere Ib&eacute;rica SA</div>
+            <div class="job-meta">Nov. 2018 &ndash; Dec. 2021 &middot; 3 years 2 months</div>
+            <ul class="job-list">
+              <li>Sales Manager for Northwest Spain with direct management of the dealership network.</li>
+              <li>Developed product-line marketing plans and managed key accounts (KAM/SAM).</li>
+              <li>Managed dealership merger and acquisition processes.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-title">Area Sales Manager &mdash; Financial Services</div>
+            <div class="job-meta">Feb. 2015 &ndash; Oct. 2018 &middot; 3 years 9 months</div>
+            <ul class="job-list">
+              <li>Sales Manager for agricultural machinery financing across Northwest Spain.</li>
+              <li>Designed marketing campaigns to boost financing penetration in equipment sales.</li>
+              <li>Project lead for the development of a digital finance application management tool.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-title">Dealer Relationship Officer</div>
+            <div class="job-meta">Feb. 2014 &ndash; Jan. 2015 &middot; 1 year</div>
+            <ul class="job-list">
+              <li>Evaluated and made credit decisions analyzing business history, credit bureau reports, LTV, and financial statements.</li>
+              <li>Coached and advised dealers on financing products and point-of-sale systems.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-title">Credit Analyst &amp; Operations</div>
+            <div class="job-meta">Feb. 2011 &ndash; Feb. 2014 &middot; 3 years 1 month</div>
+            <ul class="job-list">
+              <li>Analyzed and decided on financing applications managing credit bureau data (ASNEF, RAI, CIRBE).</li>
+              <li>Operated credit scoring systems and participated in internal audit processes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="company-bar company-db" style="margin-top:6px;">
+          <span class="company-name">Deutsche Bank</span>
+          <span class="company-tenure">7 months</span>
+        </div>
+
+        <div class="job" style="border-left-color: transparent;">
+          <div class="job-title">Risk Analyst <span style="font-weight:400;font-size:8pt;color:var(--text-light)">(Internship)</span></div>
+          <div class="job-meta">Nov. 2009 &ndash; May 2010</div>
+        </div>
+      </div>
+
+      <!-- RECOMMENDATION -->
+      <div class="section">
+        <div class="section-title">Recommendation</div>
+        <div class="quote-box">
+          <p class="quote-text">&ldquo;Francisco Javier is an excellent worker. He has a very positive attitude with his clients and colleagues, fostering a pleasant work environment. I especially highlight his dedication, the rigor with which he works, and his willingness to always help and find solutions.&rdquo;</p>
+          <div class="quote-author">Diego L&oacute;pez</div>
+          <div class="quote-role">Territorial Manager, Green Spaces Division &middot; John Deere</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="col-side">
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor&rsquo;s Degree in Economics</div>
+          <div class="edu-school">Universidad Carlos III de Madrid</div>
+          <div class="edu-period">2004 &ndash; 2010</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Master&rsquo;s in Digital Marketing &amp; Communication</div>
+          <div class="edu-school">IMF Business School</div>
+          <div class="edu-period">2016 &ndash; 2017</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Full Stack Web Development Bootcamp</div>
+          <div class="edu-school">KeepCoding&reg;</div>
+          <div class="edu-period">Jun. 2021 &ndash; Mar. 2022</div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section">
+        <div class="section-title">Certifications</div>
+        <div class="cert-card">
+          <div class="cert-name">Rust Fundamentals</div>
+          <div class="cert-issuer">Duke University &middot; Coursera</div>
+          <div class="cert-date">March 2024</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Basic Python Course</div>
+          <div class="cert-issuer">Platzi</div>
+          <div class="cert-date">October 2022</div>
+        </div>
+      </div>
+
+      <!-- CORE COMPETENCIES -->
+      <div class="section">
+        <div class="section-title">Core Competencies</div>
+        <div class="skill-group">
+          <div class="skill-label">Leadership &amp; Management</div>
+          <div class="tags">
+            <span class="tag tag-gold">Team Leadership</span>
+            <span class="tag tag-gold">Coaching</span>
+            <span class="tag tag-gold">Project Management</span>
+            <span class="tag tag-gold">Strategic Planning</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Finance &amp; Credit</div>
+          <div class="tags">
+            <span class="tag tag-blue">Financial Analysis</span>
+            <span class="tag tag-blue">Credit Risk</span>
+            <span class="tag tag-blue">KYC / AML / CTF</span>
+            <span class="tag tag-blue">Collections</span>
+            <span class="tag tag-blue">Credit Scoring</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Sales &amp; Business Dev</div>
+          <div class="tags">
+            <span class="tag tag-teal">Dealer Network</span>
+            <span class="tag tag-teal">KAM / SAM</span>
+            <span class="tag tag-teal">CRM</span>
+            <span class="tag tag-teal">Digital Marketing</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Technology</div>
+          <div class="tags">
+            <span class="tag tag-purple">Full Stack Dev</span>
+            <span class="tag tag-purple">Python</span>
+            <span class="tag tag-purple">Rust</span>
+            <span class="tag tag-purple">Power BI</span>
+            <span class="tag tag-purple">Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="section">
+        <div class="section-title">Languages</div>
+        <div class="lang-row">
+          <div>
+            <span class="lang-name">Spanish</span>
+            <div class="lang-level">Native</div>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lang-row">
+          <div>
+            <span class="lang-name">English</span>
+            <div class="lang-level">Advanced</div>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">FRANCISCO JAVIER NAVARRO DE MINGO &middot; CURRICULUM VITAE &middot; FEBRUARY 2026</div>
+
+</div>
+</body>
+</html>
